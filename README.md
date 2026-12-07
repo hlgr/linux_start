@@ -42,7 +42,7 @@ Das Setup setzt die Favoriten beim Aufruf für den angemeldeten Benutzer. Die Th
 | 4 | Ptyxis | Ptyxis |
 | 5 | ZapZap | ZapZap |
 | 6 | ChatGPT | Equibop |
-| 7 | – | ChatGPT |
+| 7 | Steam | ChatGPT |
 
 Betterbird bleibt optional. Fehlt eine App, rücken die sichtbaren Symbole zusammen.
 
