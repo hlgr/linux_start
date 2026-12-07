@@ -62,7 +62,7 @@ Im jeweiligen Projektordner ausführen (`cd ~/linux_start-ubuntu` oder `cd ~/lin
 
 **Praxis-VPN und Remmina für Remote Desktop**
 
-Die Konfiguration liegt unter `~/Nextcloud/Praxis Dokumente/vpn.conf`. Ein Beispiel steht in der jeweiligen Branch-README. Zugangsdaten privat halten.
+Die Konfiguration liegt unter `~/Nextcloud/vpn.conf`. Ein Beispiel steht in der jeweiligen Branch-README. Zugangsdaten privat halten.
 
 ```bash
 bash vpn.sh
