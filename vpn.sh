@@ -3,7 +3,7 @@ set -euo pipefail
 die() { echo "$*" >&2; exit 1; }
 (( EUID != 0 )) || die 'Bitte als normaler Benutzer starten.'
 
-config="$HOME/Nextcloud/Praxis Dokumente/vpn.conf"
+config="$HOME/Nextcloud/vpn.conf"
 [[ -r $config ]] || die "Konfiguration fehlt oder ist nicht lesbar: $config"
 
 missing=()

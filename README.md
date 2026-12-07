@@ -82,7 +82,7 @@ Firmwareupdates separat am Netzteil bestätigen. Vor dem Entfernen des Firefox-S
 
 Beide laufen ausschließlich bei manuellem Aufruf.
 
-* `bash vpn.sh` installiert das strongSwan-Plugin für NetworkManager sowie Remmina mit RDP- und Schlüsselbund-Unterstützung. Das bestehende Format von `~/Nextcloud/Praxis Dokumente/vpn.conf` bleibt erhalten. Gleichnamige eindeutige strongSwan-Profile werden aktualisiert. Verbindung anschließend in GNOME starten. Das Autoconnect-Feld allein garantiert bei VPNs keinen automatischen Aufbau. Ein eingetragener Schlüssel steht in der synchronisierten Datei und wird an NetworkManager übergeben. Für die Abfrage über den Schlüsselbund leer lassen. Datei privat halten und nie einchecken.
+* `bash vpn.sh` installiert das strongSwan-Plugin für NetworkManager sowie Remmina mit RDP- und Schlüsselbund-Unterstützung. Das bestehende Format von `~/Nextcloud/vpn.conf` bleibt erhalten. Gleichnamige eindeutige strongSwan-Profile werden aktualisiert. Verbindung anschließend in GNOME starten. Das Autoconnect-Feld allein garantiert bei VPNs keinen automatischen Aufbau. Ein eingetragener Schlüssel steht in der synchronisierten Datei und wird an NetworkManager übergeben. Für die Abfrage über den Schlüsselbund leer lassen. Datei privat halten und nie einchecken.
 * `bash t1g.sh` nur bei Bedarf auf dem T1g Gen 9 ausführen. Prüft Modell und Intel-Port 0000:00:1c.4 (8086:e33c). Der systemd-Hook deaktiviert dessen Wakeup vor jedem Standby. Zum Rückbau `sudo rm /usr/lib/systemd/system-sleep/t1g-rp05-wakeup` und neu starten.
 
 Beispiel für die vorhandene VPN-Datei mit Platzhaltern
