@@ -144,10 +144,8 @@ if [[ ${1:-} == --menue ]]; then menu; exit; fi
 trap 'echo "Zum Fortsetzen erneut bash ubuntu_start.sh aufrufen." >&2' ERR
 
 betterbird=nein
-threema=nein
 fcc=nein
 if ask 'Betterbird installieren?'; then betterbird=ja; fi
-if ask 'Threema Desktop Beta installieren?'; then threema=ja; fi
 if has_wwan; then
     if ask 'Lenovo FCC/SAR-Unlock mit Lenovo-Suspend-Fix installieren?'; then fcc=ja; fi
 else
@@ -193,7 +191,6 @@ part 08-stock-gnome
 part 09-gnome-shortcuts
 part desktop-profil
 if [[ $betterbird == ja ]] && ! flatpak info --system eu.betterbird.Betterbird >/dev/null 2>&1; then flatpak install --system --noninteractive -y flathub eu.betterbird.Betterbird; fi
-if [[ $threema == ja ]] && ! flatpak info --system ch.threema.threema-desktop >/dev/null 2>&1; then part threema; fi
 if [[ $fcc == ja ]]; then step FCC-v4 part 07-wwan; fi
 /usr/bin/python3 "$parts/gnome-favoriten.py"
 touch "$state/fertig-v4"

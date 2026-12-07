@@ -28,10 +28,17 @@ def chatgpt_launcher():
 
 
 def favorites(thinkpad, chatgpt):
-    return ["firefox.desktop", "eu.betterbird.Betterbird.desktop" if thinkpad else "steam.desktop",
-            "org.gnome.Nautilus.desktop", "org.gnome.Ptyxis.desktop", "com.rtosta.zapzap.desktop",
-            "ch.threema.threema-desktop.desktop" if thinkpad else "org.equicord.equibop.desktop",
-            chatgpt]
+    apps = [
+        "firefox.desktop",
+        "eu.betterbird.Betterbird.desktop" if thinkpad else "steam.desktop",
+        "org.gnome.Nautilus.desktop",
+        "org.gnome.Ptyxis.desktop",
+        "com.rtosta.zapzap.desktop",
+    ]
+    if not thinkpad:
+        apps.append("org.equicord.equibop.desktop")
+    apps.append(chatgpt)
+    return apps
 
 
 def set_default_terminal():

@@ -16,7 +16,7 @@ Von einem anderen Arbeitsverzeichnis aus funktioniert auch `bash /pfad/zum/Proje
 
 ## Auswahl
 
-Beim Start fragt das Setup nach Betterbird (Flathub) und Threema Desktop Beta (offizielle Flatpak-Referenz). Auf Lenovo-Geräten mit erkanntem T99W696 (PCI 17cb:0308) kommt die Frage nach dem FCC/SAR-Unlock hinzu. Mit **j** installieren, mit **Enter** überspringen. Überspringen behält bereits installierte Apps und einen vorhandenen Unlock. Die Auswahl lässt sich beim nächsten Start ergänzen.
+Beim Start fragt das Setup nach Betterbird (Flathub). Auf Lenovo-Geräten mit erkanntem T99W696 (PCI 17cb:0308) kommt die Frage nach dem FCC/SAR-Unlock hinzu. Mit **j** installieren, mit **Enter** überspringen. Überspringen behält bereits installierte Apps und einen vorhandenen Unlock. Die Auswahl lässt sich beim nächsten Start ergänzen.
 
 Beim T1g Gen 9 werden RTX 5070 Laptop GPU und Snapdragon X61 unabhängig voneinander geprüft. Ubuntu wählt den empfohlenen NVIDIA-Treiber für die sichtbare GPU. Bei abweichender Modemkennung zeigt die Hardware-Diagnose im Wartungsmenü Qualcomm-PCI-Geräte einschließlich Subsystemkennung.
 
@@ -41,10 +41,10 @@ Das Setup setzt die Favoriten beim Aufruf für den angemeldeten Benutzer. Die Th
 | 3 | Dateien | Dateien |
 | 4 | Ptyxis | Ptyxis |
 | 5 | ZapZap | ZapZap |
-| 6 | Threema Beta | Equibop |
-| 7 | ChatGPT | ChatGPT |
+| 6 | ChatGPT | Equibop |
+| 7 | – | ChatGPT |
 
-Betterbird und Threema bleiben optional. GNOME zeigt die zugehörigen Favoriten an, sobald die Apps installiert sind. Fehlt eine App, rücken die sichtbaren Symbole zusammen.
+Betterbird bleibt optional. Fehlt eine App, rücken die sichtbaren Symbole zusammen.
 
 AppIndicator wird über das Ubuntu-Paket `gnome-shell-ubuntu-extensions` installiert und auch in der GNOME-Sitzung aktiviert. Eine bereits aktivierte Upstream-Kopie wird weiterverwendet. Falls die Shell neu installierte Erweiterungen erst beim Sitzungsstart einliest, einmal ab- und wieder anmelden.
 
