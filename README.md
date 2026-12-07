@@ -1,2 +1,77 @@
-# linux_start
-Linux start scripts for multiple distros
+# Linux-Setup für GNOME
+
+Im Terminal als angemeldeter Benutzer starten. Die Skripte fragen bei Bedarf nach dem sudo-Passwort. Nur den Block für die eigene Distribution ausführen. Git lädt das Hauptskript und alle Dateien aus `intern/` gemeinsam herunter.
+
+## [Ubuntu 26.04 LTS](https://github.com/hlgr/linux_start/tree/ubuntu)
+
+Falls Git fehlt, zuerst `sudo apt update && sudo apt install git` ausführen.
+
+### Ersteinrichtung
+
+```bash
+git clone --single-branch --branch ubuntu https://github.com/hlgr/linux_start.git "$HOME/linux_start-ubuntu" &&
+cd "$HOME/linux_start-ubuntu" &&
+bash ubuntu_start.sh
+```
+
+### Vorhandene Installation aktualisieren und Setup erneut starten
+
+```bash
+cd "$HOME/linux_start-ubuntu" &&
+git pull --ff-only &&
+bash ubuntu_start.sh
+```
+
+Wartungsmenü öffnen
+
+```bash
+bash "$HOME/linux_start-ubuntu/ubuntu_start.sh" --menue
+```
+
+## [CachyOS und Arch Linux](https://github.com/hlgr/linux_start/tree/cachy)
+
+Falls Git fehlt, zuerst `sudo pacman -Syu --needed git` ausführen.
+
+### Ersteinrichtung
+
+```bash
+git clone --single-branch --branch cachy https://github.com/hlgr/linux_start.git "$HOME/linux_start-cachy" &&
+cd "$HOME/linux_start-cachy" &&
+bash cachyos_start.sh
+```
+
+### Vorhandene Installation aktualisieren und Setup erneut starten
+
+```bash
+cd "$HOME/linux_start-cachy" &&
+git pull --ff-only &&
+bash cachyos_start.sh
+```
+
+Wartungsmenü öffnen
+
+```bash
+bash "$HOME/linux_start-cachy/cachyos_start.sh" --menue
+```
+
+Optional vor der Einrichtung die Paketnamen prüfen mit `bash "$HOME/linux_start-cachy/cachyos_start.sh" --check` im bereits geklonten Repository. Für Steam muss `multilib` aktiviert sein.
+
+## Separate Skripte für beide Distributionen
+
+Im jeweiligen Projektordner ausführen (`cd ~/linux_start-ubuntu` oder `cd ~/linux_start-cachy`). Beide Skripte sind optional.
+
+**Praxis-VPN und Remmina für Remote Desktop**
+
+Die Konfiguration liegt unter `~/Nextcloud/Praxis Dokumente/vpn.conf`. Ein Beispiel steht in der jeweiligen Branch-README. Zugangsdaten privat halten.
+
+```bash
+bash vpn.sh
+```
+
+**Standby-Fix für das ThinkPad T1g Gen 9**
+
+Nur bei Bedarf auf diesem Modell ausführen.
+
+```bash
+bash t1g.sh
+```
