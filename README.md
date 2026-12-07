@@ -38,9 +38,17 @@ Adwaita, Cantarell 11, klassisches Touchpad-Scrollen, AppIndicator, acht Tastenk
 
 Fehlende Apps bleiben unsichtbar. Die erste Sicherung unter `$XDG_STATE_HOME/cachyos-start/gnome` (standardmäßig unter ~/.local/state) enthält Design, Tastenkürzel, Scrollrichtung, Favoriten und Erweiterungslisten. Das Wartungsmenü kann diese Werte wiederherstellen. Browserwahl, Terminalpriorität und Ptyxis-Profil bleiben dabei erhalten.
 
-## Grafik
+## Gaming und Grafik
 
-Steam und MangoHud kommen als native Pakete. Die PCI-Erkennung ergänzt Intel-, AMD- und NVIDIA-Bibliotheken einschließlich 32 Bit auch für Hybridgeräte. Das X1 Carbon Gen 14 verwendet die integrierte Intel Arc B390. Die automatische Erkennung genügt. Bildfrequenz in GNOME einstellen. Kernel, Bootparameter, Energiesparoptionen, Secure Boot und Grafikmodus bleiben unter deiner Kontrolle.
+Auf CachyOS installiert das Setup automatisch `cachyos-gaming-applications`. Pacman installiert damit auch `cachyos-gaming-meta`, Steam, MangoHud (64 und 32 Bit), Lutris und den Heroic Games Launcher. Auf reinem Arch bleiben Steam und MangoHud die Standardauswahl.
+
+Wer auf einem bereits eingerichteten CachyOS nur die Gaming-Pakete ergänzen möchte, kann sie mit dem regulären Systemupdate installieren.
+
+```bash
+sudo pacman -Syu --needed cachyos-gaming-applications
+```
+
+Die PCI-Erkennung ergänzt Intel-, AMD- und NVIDIA-Bibliotheken einschließlich 32 Bit auch für Hybridgeräte. Das X1 Carbon Gen 14 verwendet die integrierte Intel Arc B390. Die automatische Erkennung genügt. Bildfrequenz in GNOME einstellen. Kernel, Bootparameter, Energiesparoptionen, Secure Boot und Grafikmodus bleiben unter deiner Kontrolle.
 
 Auf CachyOS die NVIDIA-Treiber über die [Hardwareverwaltung](https://wiki.cachyos.org/de/features/chwd/chwd/) einrichten. Auf Arch vorher das zum Kernel passende NVIDIA-Modul installieren. Das Skript geht bei NVIDIA von der regulären aktuellen Treiberreihe aus. Nach dem Neustart mit `nvidia-smi` und der Diagnose prüfen. Bei Bedarf in Steam `prime-run %command%` oder `prime-run mangohud %command%` verwenden.
 

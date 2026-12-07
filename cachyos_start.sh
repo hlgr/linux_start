@@ -82,8 +82,18 @@ packages=(git curl gnupg pciutils usbutils iw fwupd mokutil mesa-utils libva-uti
     gnome-tweaks gnome-software gnome-terminal gnome-shell-extension-appindicator sushi showtime
     adwaita-icon-theme gnome-backgrounds cantarell-fonts ptyxis xdg-terminal-exec xdg-utils
     python-gobject dconf ffmpeg gst-libav gst-plugins-good gst-plugins-bad gst-plugins-ugly
-    yt-dlp yt-dlp-ejs deno gallery-dl mesa lib32-mesa vulkan-icd-loader lib32-vulkan-icd-loader
-    mangohud lib32-mangohud steam)
+    yt-dlp yt-dlp-ejs deno gallery-dl mesa lib32-mesa vulkan-icd-loader lib32-vulkan-icd-loader)
+# Das Applications-Paket zieht auch cachyos-gaming-meta, Steam und MangoHud nach.
+is_cachyos() (
+    [[ -f /etc/cachyos-release ]] && return 0
+    source /etc/os-release
+    [[ ${ID:-} == cachyos ]]
+)
+if is_cachyos; then
+    packages+=(cachyos-gaming-applications)
+else
+    packages+=(mangohud lib32-mangohud steam)
+fi
 for dev in /sys/bus/pci/devices/*; do
     [[ -r $dev/class && $(<"$dev/class") == 0x03* ]] || continue
     case $(<"$dev/vendor") in
@@ -106,7 +116,7 @@ case ${1:-} in
         exit ;;
 esac
 (( EUID != 0 )) || die 'Als normaler Benutzer starten.'
-[[ ( -f /etc/arch-release || -f /etc/cachyos-release ) && $(uname -m) == x86_64 ]] || die 'Arch/CachyOS x86_64 erforderlich.'
+[[ $(uname -m) == x86_64 ]] && { [[ -f /etc/arch-release ]] || is_cachyos; } || die 'Arch/CachyOS x86_64 erforderlich.'
 state=${XDG_STATE_HOME:-$HOME/.local/state}/cachyos-start
 mkdir -p "$state"
 exec 9>"$state/lock"
