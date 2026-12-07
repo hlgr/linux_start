@@ -68,7 +68,7 @@ Das Setup installiert aus den Ubuntu-Paketquellen auch `mesa-vulkan-drivers` fü
 
 Das ArtCraft-Repository liefert den Launcher und die sechs Apps PhotoCraft, LightCraft, PDFCraft, WordCraft, DeckCraft und GridCraft. Das Setup prüft den Fingerabdruck des Signaturschlüssels. Updates kommen über die normale APT-Aktualisierung.
 
-Aus dem X1-Setup v8 übernommen sind Firefox mit deutschem Sprachpaket aus dem Mozilla-Repository, ChatGPT als DEB, Steam als Valve-DEB, Nextcloud mit Nautilus-Integration, GNOME Tweaks und Terminal, FFmpeg und Multimedia-Codecs. ZapZap, Equibop, Bambu Studio und VLC kommen systemweit von Flathub und NordVPN mit GUI vom Hersteller. GNOME Software bevorzugt DEB, dann Flatpak, dann Snap.
+Aus dem X1-Setup v8 übernommen sind Firefox mit deutschem Sprachpaket aus dem Mozilla-Repository, ChatGPT als DEB, Steam als Valve-DEB, Nextcloud mit Nautilus-Integration, GNOME Tweaks und Terminal, FFmpeg und Multimedia-Codecs. PeaZip (`io.github.peazip.PeaZip`), ZapZap, Equibop, Bambu Studio und VLC kommen systemweit von Flathub und NordVPN mit GUI vom Hersteller. GNOME Software bevorzugt DEB, dann Flatpak, dann Snap.
 
 Das Wartungsmenü mit Updates, Firmwareprüfung, Standby-Test, Diagnose und Rückbau von Desktop-Einstellungen öffnest du im Projektordner mit folgendem Befehl.
 
