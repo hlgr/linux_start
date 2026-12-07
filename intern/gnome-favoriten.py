@@ -22,18 +22,26 @@ def chatgpt_launcher():
     return next((name for name in ids if "chatgpt" in name.lower()), next(iter(ids), "chatgpt.desktop"))
 
 
+def launcher(flatpak_id, *native_ids):
+    available = {app.get_id() for app in Gio.AppInfo.get_all()}
+    for desktop_id in native_ids:
+        if desktop_id in available:
+            return desktop_id
+    return flatpak_id
+
+
 def favorites(thinkpad, chatgpt):
     apps = [
         "firefox.desktop",
-        "eu.betterbird.Betterbird.desktop" if thinkpad else "steam.desktop",
+        launcher("eu.betterbird.Betterbird.desktop", "betterbird.desktop") if thinkpad else "steam.desktop",
         "org.gnome.Nautilus.desktop",
         "org.gnome.Ptyxis.desktop",
-        "com.rtosta.zapzap.desktop",
+        launcher("com.rtosta.zapzap.desktop", "zapzap.desktop", "ZapZap.desktop"),
     ]
     if thinkpad:
         apps.extend([chatgpt, "steam.desktop"])
     else:
-        apps.extend(["org.equicord.equibop.desktop", chatgpt])
+        apps.extend([launcher("org.equicord.equibop.desktop", "equibop.desktop"), chatgpt])
     return apps
 
 

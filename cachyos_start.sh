@@ -9,6 +9,41 @@ installed() { pacman -Qq "$1" >/dev/null 2>&1; }
 sync_pkgs() { sudo pacman -Syu --needed "$@"; }
 flathub() { sudo flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo; }
 fp() { flatpak install --system --noninteractive --or-update "$@"; }
+# Bereits installierte Varianten beibehalten. Für neue Apps zuerst Pacman prüfen.
+plan_app() {
+    local id=$1 pkg
+    shift
+    for pkg in "$@"; do
+        if installed "$pkg"; then
+            if [[ $pkg == vlc ]]; then native+=(vlc-plugins-all); fi
+            return 0
+        fi
+    done
+    if flatpak info --user "$id" >/dev/null 2>&1; then return 0; fi
+    if flatpak info --system "$id" >/dev/null 2>&1; then
+        apps+=("$id")
+        return 0
+    fi
+    for pkg in "$@"; do
+        if pacman -Si "$pkg" >/dev/null 2>&1; then
+            native+=("$pkg")
+            if [[ $pkg == vlc ]]; then native+=(vlc-plugins-all); fi
+            return 0
+        fi
+    done
+    apps+=("$id")
+}
+plan_apps() {
+    native=()
+    apps=()
+    plan_app io.github.peazip.PeaZip peazip
+    plan_app com.rtosta.zapzap zapzap
+    plan_app org.equicord.equibop equibop equibop-bin
+    plan_app com.bambulab.BambuStudio bambustudio bambu-studio bambustudio-bin
+    plan_app org.videolan.VLC vlc
+    plan_app com.spotify.Client spotify
+    if [[ $1 == ja ]]; then plan_app eu.betterbird.Betterbird betterbird betterbird-bin; fi
+}
 jd() {
     fp flathub org.jdownloader.JDownloader || return 1
     /usr/bin/python intern/jdownloader.py "$HOME/.var/app/org.jdownloader.JDownloader/data/jdownloader/cfg"
@@ -106,7 +141,9 @@ case ${1:-} in
     --check)
         printf 'Geplante Pakete: %s\n' "${packages[*]}"
         command -v pacman >/dev/null || die 'Pacman fehlt für die Paketprüfung.'
-        pacman -Si "${packages[@]}" >/dev/null
+        plan_apps nein
+        printf 'Zusätzlich über Pacman: %s\nÜber Flathub: %s\n' "${native[*]}" "${apps[*]}"
+        pacman -Si "${packages[@]}" "${native[@]}" >/dev/null
         echo 'Alle Pakete in lokalen Synchronisationsdatenbanken gefunden.'
         exit ;;
 esac
@@ -129,9 +166,9 @@ esac
 desktop=${XDG_CURRENT_DESKTOP:-}
 [[ ${desktop^^} == *GNOME* ]] || die 'Bitte in GNOME starten.'
 pacman-conf --repo-list | grep -Fx multilib >/dev/null || die 'Für Steam zuerst [multilib] in /etc/pacman.conf aktivieren.'
-apps=(com.rtosta.zapzap org.equicord.equibop com.bambulab.BambuStudio org.videolan.VLC com.spotify.Client)
+betterbird=nein
 extras=()
-if ask 'Betterbird installieren?'; then apps+=(eu.betterbird.Betterbird); fi
+if ask 'Betterbird installieren?'; then betterbird=ja; fi
 if ask 'ChatGPT mit offiziellem OpenAI-Installer und Pacman-Quelle einrichten?'; then extras+=(chatgpt); fi
 if ask 'ArtCraft inklusive sechs Apps als Flatpaks installieren?'; then extras+=(artcraft); fi
 if ask 'NordVPN mit GUI installieren (ggf. AUR)?'; then extras+=(nord); fi
@@ -143,6 +180,11 @@ if has_nvidia && ! modinfo nvidia >/dev/null 2>&1; then
 fi
 flathub
 failed=()
+# Nach dem Systemupdate stehen auch auf frischen Installationen Paketlisten bereit.
+plan_apps "$betterbird"
+if (( ${#native[@]} )); then
+    sudo pacman -S --needed "${native[@]}" || failed+=("${native[@]}")
+fi
 for app in "${apps[@]}"; do fp flathub "$app" || failed+=("$app"); done
 jd || failed+=(JDownloader)
 for extra in "${extras[@]}"; do "$extra" || failed+=("$extra"); done
