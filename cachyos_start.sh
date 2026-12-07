@@ -132,7 +132,6 @@ pacman-conf --repo-list | grep -Fx multilib >/dev/null || die 'Für Steam zuerst
 apps=(com.rtosta.zapzap org.equicord.equibop com.bambulab.BambuStudio org.videolan.VLC com.spotify.Client)
 extras=()
 if ask 'Betterbird installieren?'; then apps+=(eu.betterbird.Betterbird); fi
-if ask 'Threema installieren?'; then extras+=(threema); fi
 if ask 'ChatGPT mit offiziellem OpenAI-Installer und Pacman-Quelle einrichten?'; then extras+=(chatgpt); fi
 if ask 'ArtCraft inklusive sechs Apps als Flatpaks installieren?'; then extras+=(artcraft); fi
 if ask 'NordVPN mit GUI installieren (ggf. AUR)?'; then extras+=(nord); fi
@@ -146,9 +145,6 @@ flathub
 failed=()
 for app in "${apps[@]}"; do fp flathub "$app" || failed+=("$app"); done
 jd || failed+=(JDownloader)
-threema() {
-    flatpak info --system ch.threema.threema-desktop >/dev/null 2>&1 || bash intern/threema.sh
-}
 for extra in "${extras[@]}"; do "$extra" || failed+=("$extra"); done
 bash intern/desktop.sh
 firmware || echo 'Firmwareprüfung später im Menü wiederholen.'

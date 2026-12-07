@@ -21,7 +21,7 @@ Der normale Lauf aktualisiert das ganze System. Pacman fragt vor der Transaktion
 | Anwendungen | Firefox mit Deutsch als zusätzlichem Sprachpaket und als Standardbrowser, Nextcloud mit Nautilus-Integration, GNOME Software, Tweaks, Terminal, Sushi, Showtime und Ptyxis. |
 | Werkzeuge | Fastfetch, CIFS, NFS, FFmpeg, GStreamer-Codecs, Firmware- und Grafikdiagnose. yt-dlp mit Deno sowie gallery-dl erhalten Updates über Pacman. Alte Downloads unter ~/.local/bin können Vorrang haben. Mit `type -a yt-dlp gallery-dl` prüfen. |
 | Flathub systemweit | ZapZap, Equibop, Bambu Studio, VLC, Spotify und JDownloader mit den bisherigen Werbeeinstellungen. JDownloader vor dem Lauf schließen. Betterbird optional. |
-| Weitere Quellen | Threema optional über die Herstellerreferenz. [ChatGPT](https://learn.chatgpt.com/docs/linux/linux-app) optional über das als root ausgeführte OpenAI-Skript mit signierter Pacman-Quelle. [ArtCraft](https://getartcraft.com/linux) optional über das Hersteller-Flatpak-Repository mit Launcher, PhotoCraft, LightCraft, PDFCraft, WordCraft, DeckCraft und GridCraft. |
+| Weitere Quellen | [ChatGPT](https://learn.chatgpt.com/docs/linux/linux-app) optional über das als root ausgeführte OpenAI-Skript mit signierter Pacman-Quelle. [ArtCraft](https://getartcraft.com/linux) optional über das Hersteller-Flatpak-Repository mit Launcher, PhotoCraft, LightCraft, PDFCraft, WordCraft, DeckCraft und GridCraft. |
 | NordVPN | Optional mit GUI, Dienst und Gruppenmitgliedschaft. Nach der Neuanmeldung anmelden. Das Praxis-VPN ist davon unabhängig. |
 | Mobilfunk | Bei Lenovo mit PCI 17cb:0308 ModemManager und Diagnosewerkzeuge. Optional [lenovo-wwan-unlock](https://aur.archlinux.org/packages/lenovo-wwan-unlock) mit Lenovo-Dienst. Der Ubuntu-Installer entfällt. Bei funktionierendem WWAN überspringen. Keine pauschale Änderung von PCI-Wakeup. |
 
@@ -33,7 +33,7 @@ Adwaita, Cantarell 11, klassisches Touchpad-Scrollen, AppIndicator, acht Tastenk
 
 | Gerät | Favoriten in Reihenfolge |
 |---|---|
-| X1 Carbon, X1 Yoga, T1g | Firefox, Betterbird, Dateien, Ptyxis, ZapZap, Threema, ChatGPT |
+| X1 Carbon, X1 Yoga, T1g | Firefox, Betterbird, Dateien, Ptyxis, ZapZap, ChatGPT |
 | Legion, XMG und andere | Firefox, Steam, Dateien, Ptyxis, ZapZap, Equibop, ChatGPT |
 
 Fehlende Apps bleiben unsichtbar. Die erste Sicherung unter `$XDG_STATE_HOME/cachyos-start/gnome` (standardmäßig unter ~/.local/state) enthält Design, Tastenkürzel, Scrollrichtung, Favoriten und Erweiterungslisten. Das Wartungsmenü kann diese Werte wiederherstellen. Browserwahl, Terminalpriorität und Ptyxis-Profil bleiben dabei erhalten.
