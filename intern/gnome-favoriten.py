@@ -30,9 +30,10 @@ def favorites(thinkpad, chatgpt):
         "org.gnome.Ptyxis.desktop",
         "com.rtosta.zapzap.desktop",
     ]
-    if not thinkpad:
-        apps.append("org.equicord.equibop.desktop")
-    apps.append(chatgpt)
+    if thinkpad:
+        apps.extend([chatgpt, "steam.desktop"])
+    else:
+        apps.extend(["org.equicord.equibop.desktop", chatgpt])
     return apps
 
 

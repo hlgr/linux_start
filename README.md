@@ -33,7 +33,7 @@ Adwaita, Cantarell 11, klassisches Touchpad-Scrollen, AppIndicator, acht Tastenk
 
 | Gerät | Favoriten in Reihenfolge |
 |---|---|
-| X1 Carbon, X1 Yoga, T1g | Firefox, Betterbird, Dateien, Ptyxis, ZapZap, ChatGPT |
+| X1 Carbon, X1 Yoga, T1g | Firefox, Betterbird, Dateien, Ptyxis, ZapZap, ChatGPT, Steam |
 | Legion, XMG und andere | Firefox, Steam, Dateien, Ptyxis, ZapZap, Equibop, ChatGPT |
 
 Fehlende Apps bleiben unsichtbar. Die erste Sicherung unter `$XDG_STATE_HOME/cachyos-start/gnome` (standardmäßig unter ~/.local/state) enthält Design, Tastenkürzel, Scrollrichtung, Favoriten und Erweiterungslisten. Das Wartungsmenü kann diese Werte wiederherstellen. Browserwahl, Terminalpriorität und Ptyxis-Profil bleiben dabei erhalten.
