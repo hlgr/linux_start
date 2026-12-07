@@ -1,4 +1,4 @@
-# CachyOS und Arch Linux mit GNOME
+# CachyOS mit GNOME
 
 Für x86_64 und eine bereits laufende GNOME-Sitzung. Im Terminal als normaler Benutzer starten. Das Verzeichnis `intern` muss neben dem Hauptskript liegen.
 
@@ -25,7 +25,7 @@ Der normale Lauf aktualisiert das ganze System. Pacman fragt vor der Transaktion
 | NordVPN | Optional mit GUI, Dienst und Gruppenmitgliedschaft. Nach der Neuanmeldung anmelden. Das Praxis-VPN ist davon unabhängig. |
 | Mobilfunk | Bei Lenovo mit PCI 17cb:0308 ModemManager und Diagnosewerkzeuge. Optional [lenovo-wwan-unlock](https://aur.archlinux.org/packages/lenovo-wwan-unlock) mit Lenovo-Dienst. Der Ubuntu-Installer entfällt. Bei funktionierendem WWAN überspringen. Keine pauschale Änderung von PCI-Wakeup. |
 
-Für NordVPN und Lenovo sucht das Skript zuerst in den aktivierten Paketquellen. Bei Bedarf verwendet es paru oder yay für das AUR. Build-Dateien vor der Bestätigung prüfen. Auf reinem Arch muss dafür einer dieser Helfer vorhanden sein. Fehlschläge bei einzelnen Apps werden am Ende aufgelistet.
+Für NordVPN und Lenovo sucht das Skript zuerst in den aktivierten Paketquellen. Bei Bedarf verwendet es paru oder yay für das AUR. Build-Dateien vor der Bestätigung prüfen. Fehlschläge bei einzelnen Apps werden am Ende aufgelistet.
 
 ## GNOME
 
@@ -40,7 +40,7 @@ Fehlende Apps bleiben unsichtbar. Die erste Sicherung unter `$XDG_STATE_HOME/cac
 
 ## Gaming und Grafik
 
-Auf CachyOS installiert das Setup automatisch `cachyos-gaming-applications`. Pacman installiert damit auch `cachyos-gaming-meta`, Steam, MangoHud (64 und 32 Bit), Lutris und den Heroic Games Launcher. Auf reinem Arch bleiben Steam und MangoHud die Standardauswahl.
+Auf CachyOS installiert das Setup automatisch `cachyos-gaming-applications`. Pacman installiert damit auch `cachyos-gaming-meta`, Steam, MangoHud (64 und 32 Bit), Lutris und den Heroic Games Launcher.
 
 Wer auf einem bereits eingerichteten CachyOS nur die Gaming-Pakete ergänzen möchte, kann sie mit dem regulären Systemupdate installieren.
 
@@ -50,7 +50,7 @@ sudo pacman -Syu --needed cachyos-gaming-applications
 
 Die PCI-Erkennung ergänzt Intel-, AMD- und NVIDIA-Bibliotheken einschließlich 32 Bit auch für Hybridgeräte. Das X1 Carbon Gen 14 verwendet die integrierte Intel Arc B390. Die automatische Erkennung genügt. Bildfrequenz in GNOME einstellen. Kernel, Bootparameter, Energiesparoptionen, Secure Boot und Grafikmodus bleiben unter deiner Kontrolle.
 
-Auf CachyOS die NVIDIA-Treiber über die [Hardwareverwaltung](https://wiki.cachyos.org/de/features/chwd/chwd/) einrichten. Auf Arch vorher das zum Kernel passende NVIDIA-Modul installieren. Das Skript geht bei NVIDIA von der regulären aktuellen Treiberreihe aus. Nach dem Neustart mit `nvidia-smi` und der Diagnose prüfen. Bei Bedarf in Steam `prime-run %command%` oder `prime-run mangohud %command%` verwenden.
+Auf CachyOS die NVIDIA-Treiber über die [Hardwareverwaltung](https://wiki.cachyos.org/de/features/chwd/chwd/) einrichten. Das Skript geht bei NVIDIA von der regulären aktuellen Treiberreihe aus. Nach dem Neustart mit `nvidia-smi` und der Diagnose prüfen. Bei Bedarf in Steam `prime-run %command%` oder `prime-run mangohud %command%` verwenden.
 
 ## Separate Skripte
 

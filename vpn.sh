@@ -3,10 +3,13 @@ set -euo pipefail
 die() { echo "$*" >&2; exit 1; }
 (( EUID != 0 )) || die 'Bitte als normaler Benutzer starten.'
 
+[[ $(uname -m) == x86_64 ]] && {
+    [[ -f /etc/cachyos-release ]] || (source /etc/os-release && [[ ${ID:-} == cachyos ]])
+} || die 'CachyOS x86_64 erforderlich.'
+
 config="$HOME/Nextcloud/vpn.conf"
 [[ -r $config ]] || die "Konfiguration fehlt oder ist nicht lesbar: $config"
 
-[[ -f /etc/arch-release || -f /etc/cachyos-release ]] || die 'Arch oder CachyOS erforderlich.'
 sudo pacman -Syu --needed networkmanager networkmanager-strongswan strongswan python-dbus remmina freerdp libsecret gnome-keyring
 systemctl is-active --quiet NetworkManager || die 'Bitte NetworkManager aktivieren und erneut starten.'
 

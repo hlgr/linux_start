@@ -82,18 +82,8 @@ packages=(git curl gnupg pciutils usbutils iw fwupd mokutil mesa-utils libva-uti
     gnome-tweaks gnome-software gnome-terminal gnome-shell-extension-appindicator sushi showtime
     adwaita-icon-theme gnome-backgrounds cantarell-fonts ptyxis xdg-terminal-exec xdg-utils
     python-gobject dconf ffmpeg gst-libav gst-plugins-good gst-plugins-bad gst-plugins-ugly
-    yt-dlp yt-dlp-ejs deno gallery-dl mesa lib32-mesa vulkan-icd-loader lib32-vulkan-icd-loader)
-# Das Applications-Paket zieht auch cachyos-gaming-meta, Steam und MangoHud nach.
-is_cachyos() (
-    [[ -f /etc/cachyos-release ]] && return 0
-    source /etc/os-release
-    [[ ${ID:-} == cachyos ]]
-)
-if is_cachyos; then
-    packages+=(cachyos-gaming-applications)
-else
-    packages+=(mangohud lib32-mangohud steam)
-fi
+    yt-dlp yt-dlp-ejs deno gallery-dl mesa lib32-mesa vulkan-icd-loader lib32-vulkan-icd-loader
+    cachyos-gaming-applications)
 for dev in /sys/bus/pci/devices/*; do
     [[ -r $dev/class && $(<"$dev/class") == 0x03* ]] || continue
     case $(<"$dev/vendor") in
@@ -108,15 +98,19 @@ fi
 if has_wwan; then packages+=(modemmanager libmbim libqmi dmidecode); fi
 case ${1:-} in
     --help|-h) echo 'bash cachyos_start.sh [--check|--menue|--artcraft|--downloader|--yt-dlp|--jdownloader|--chatgpt|--desktop]'; exit ;;
+esac
+[[ $(uname -m) == x86_64 ]] && {
+    [[ -f /etc/cachyos-release ]] || (source /etc/os-release && [[ ${ID:-} == cachyos ]])
+} || die 'CachyOS x86_64 erforderlich.'
+case ${1:-} in
     --check)
         printf 'Geplante Pakete: %s\n' "${packages[*]}"
-        command -v pacman >/dev/null || die 'Für die Paketprüfung auf Arch/CachyOS starten.'
+        command -v pacman >/dev/null || die 'Pacman fehlt für die Paketprüfung.'
         pacman -Si "${packages[@]}" >/dev/null
         echo 'Alle Pakete in lokalen Synchronisationsdatenbanken gefunden.'
         exit ;;
 esac
 (( EUID != 0 )) || die 'Als normaler Benutzer starten.'
-[[ $(uname -m) == x86_64 ]] && { [[ -f /etc/arch-release ]] || is_cachyos; } || die 'Arch/CachyOS x86_64 erforderlich.'
 state=${XDG_STATE_HOME:-$HOME/.local/state}/cachyos-start
 mkdir -p "$state"
 exec 9>"$state/lock"
