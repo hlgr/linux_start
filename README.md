@@ -28,7 +28,7 @@ Wartungsmenü öffnen
 bash "$HOME/linux_start-ubuntu/ubuntu_start.sh" --menue
 ```
 
-## [CachyOS und Arch Linux](https://github.com/hlgr/linux_start/tree/cachy)
+## [CachyOS](https://github.com/hlgr/linux_start/tree/cachy)
 
 Falls Git fehlt, zuerst `sudo pacman -Syu --needed git` ausführen.
 
