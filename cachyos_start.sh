@@ -113,6 +113,7 @@ menu() {
     done
 }
 packages=(git curl gnupg pciutils usbutils iw fwupd mokutil mesa-utils libva-utils vulkan-tools
+    unrar 7zip file-roller
     fastfetch cifs-utils nfs-utils flatpak firefox firefox-i18n-de nextcloud-client nautilus-python
     gnome-tweaks gnome-software gnome-terminal gnome-shell-extension-appindicator sushi showtime
     adwaita-icon-theme gnome-backgrounds cantarell-fonts ptyxis xdg-terminal-exec xdg-utils
@@ -144,7 +145,10 @@ case ${1:-} in
         plan_apps nein
         printf 'Zusätzlich über Pacman: %s\nÜber Flathub: %s\n' "${native[*]}" "${apps[*]}"
         pacman -Si "${packages[@]}" "${native[@]}" >/dev/null
-        echo 'Alle Pakete in lokalen Synchronisationsdatenbanken gefunden.'
+        echo 'Alle geplanten Pacman-Pakete in den lokalen Datenbanken gefunden.'
+        if ! installed rar && ! pacman -Si rar >/dev/null 2>&1; then
+            echo 'Für rar greift das Setup auf das AUR zurück (paru oder yay).'
+        fi
         exit ;;
 esac
 (( EUID != 0 )) || die 'Als normaler Benutzer starten.'
@@ -180,6 +184,7 @@ if has_nvidia && ! modinfo nvidia >/dev/null 2>&1; then
 fi
 flathub
 failed=()
+community rar || failed+=(rar)
 # Nach dem Systemupdate stehen auch auf frischen Installationen Paketlisten bereit.
 plan_apps "$betterbird"
 if (( ${#native[@]} )); then
