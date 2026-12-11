@@ -21,7 +21,7 @@ Der normale Lauf aktualisiert das ganze System. Pacman fragt vor der Transaktion
 | Anwendungen | Firefox mit Deutsch als zusätzlichem Sprachpaket und als Standardbrowser, Nextcloud mit Nautilus-Integration, GNOME Software, Tweaks, Terminal, Sushi, Showtime und Ptyxis. |
 | Archive | File Roller, 7zip und unrar über Pacman. Für den RAR-Packer `rar` prüft das Setup zuerst die aktivierten Paketquellen und verwendet bei Bedarf das AUR über paru oder yay. |
 | Werkzeuge | Fastfetch, CIFS, NFS, FFmpeg, GStreamer-Codecs, Firmware- und Grafikdiagnose. yt-dlp mit Deno sowie gallery-dl erhalten Updates über Pacman. Alte Downloads unter ~/.local/bin können Vorrang haben. Mit `type -a yt-dlp gallery-dl` prüfen. |
-| Desktop-Apps | PeaZip, ZapZap, Equibop, Bambu Studio, VLC und Spotify. Betterbird optional. Die native VLC-Installation enthält auch `vlc-plugins-all`. |
+| Desktop-Apps | Flatseal, PeaZip, ZapZap, Equibop, Bambu Studio, VLC und Spotify. Betterbird optional. Die native VLC-Installation enthält auch `vlc-plugins-all`. |
 | JDownloader | Systemweit über Flathub mit den bisherigen Werbeeinstellungen im Flatpak-Profil. Vor dem Lauf schließen. |
 | Weitere Quellen | [ChatGPT](https://learn.chatgpt.com/docs/linux/linux-app) optional über das als root ausgeführte OpenAI-Skript mit signierter Pacman-Quelle. [ArtCraft](https://getartcraft.com/linux) optional über das Hersteller-Flatpak-Repository mit Launcher, PhotoCraft, LightCraft, PDFCraft, WordCraft, DeckCraft und GridCraft. |
 | NordVPN | Optional mit GUI, Dienst und Gruppenmitgliedschaft. Nach der Neuanmeldung anmelden. Das Praxis-VPN ist davon unabhängig. |

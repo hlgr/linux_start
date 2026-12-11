@@ -36,6 +36,7 @@ plan_app() {
 plan_apps() {
     native=()
     apps=()
+    plan_app com.github.tchx84.Flatseal flatseal
     plan_app io.github.peazip.PeaZip peazip
     plan_app com.rtosta.zapzap zapzap
     plan_app org.equicord.equibop equibop equibop-bin
