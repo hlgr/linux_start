@@ -153,7 +153,8 @@ else
 fi
 
 x1state=${XDG_STATE_HOME:-$HOME/.local/state}/x1-ubuntu-setup/v8
-extra=(gnome-shell-ubuntu-extensions vanilla-gnome-desktop gnome-sushi showtime adwaita-icon-theme gnome-backgrounds fonts-cantarell ptyxis fastfetch cifs-utils nfs-common)
+extra=(gnome-shell-ubuntu-extensions vanilla-gnome-desktop gnome-sushi showtime adwaita-icon-theme gnome-backgrounds fonts-cantarell ptyxis fastfetch cifs-utils nfs-common
+    unrar rar 7zip file-roller)
 if has_wwan; then extra+=(modemmanager libmbim-utils libqmi-utils); fi
 if [[ $fcc == ja ]]; then extra+=(git pciutils usbutils dmidecode); fi
 x1_only=ja
