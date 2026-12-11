@@ -187,7 +187,7 @@ fi
 
 install_downloaders
 install_jdownloader
-flatpak install --system --noninteractive --or-update flathub io.github.peazip.PeaZip
+flatpak install --system --noninteractive --or-update flathub io.github.peazip.PeaZip com.github.tchx84.Flatseal
 step Spotify-v3 flatpak install --system --noninteractive -y flathub com.spotify.Client
 part 08-stock-gnome
 part 09-gnome-shortcuts
