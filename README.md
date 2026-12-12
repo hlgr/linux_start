@@ -9,6 +9,12 @@ bash cachyos_start.sh --check
 bash cachyos_start.sh
 ```
 
+Der Bash-Alias `cls` leert den Bildschirm und den Scrollback-Puffer. Neue Bash-Sitzungen laden ihn automatisch. In der laufenden Bash nach dem Setup einmal ausführen
+
+```bash
+source ~/.bashrc
+```
+
 `--check` liest die Hardware und prüft Paketnamen in den lokalen Pacman-Datenbanken. Es installiert nichts und löst keine Abhängigkeiten auf. Auf einer frischen Installation ohne Paketlisten zuerst ein vollständiges Update mit `sudo pacman -Syu` durchführen. Für Steam muss `[multilib]` aktiviert sein.
 
 Der normale Lauf aktualisiert das ganze System. Pacman fragt vor der Transaktion nach. Bereits aktuelle Pakete überspringt es. Die Desktop-Vorgaben werden bei jedem Lauf erneut gesetzt. Bei optionalen Fragen bedeutet Enter überspringen. Vorhandene Programme bleiben installiert. Nach der Einrichtung neu anmelden, bei Kernel-, Treiber- oder WWAN-Änderungen neu starten.

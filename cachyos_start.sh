@@ -195,6 +195,13 @@ for app in "${apps[@]}"; do fp flathub "$app" || failed+=("$app"); done
 jd || failed+=(JDownloader)
 for extra in "${extras[@]}"; do "$extra" || failed+=("$extra"); done
 bash intern/desktop.sh
+
+cls_alias="alias cls=\"clear && printf '\\033[3J'\""
+if [[ ! -f "$HOME/.bashrc" ]] || ! grep -Fxq "$cls_alias" "$HOME/.bashrc"; then
+    printf '\n%s\n' "$cls_alias" >> "$HOME/.bashrc"
+    echo 'cls ist eingerichtet. In der laufenden Bash mit »source ~/.bashrc« aktivieren.'
+fi
+
 firmware || echo 'Firmwareprüfung später im Menü wiederholen.'
 if (( ${#failed[@]} )); then die "Fehlgeschlagen, beim nächsten Lauf erneut auswählen: ${failed[*]}"; fi
 echo 'Fertig. Bitte neu anmelden, nach Treiber- oder WWAN-Installation neu starten.'
