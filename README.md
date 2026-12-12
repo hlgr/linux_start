@@ -56,6 +56,14 @@ bash "$HOME/linux_start-cachy/cachyos_start.sh" --menue
 
 Optional vor der Einrichtung die Paketnamen prüfen mit `bash "$HOME/linux_start-cachy/cachyos_start.sh" --check` im bereits geklonten Repository. Für Steam muss `multilib` aktiviert sein.
 
+## Terminal leeren
+
+Der Bash-Alias `cls` leert den Bildschirm und den Scrollback-Puffer. Neue Bash-Sitzungen laden ihn automatisch. In der laufenden Bash nach dem Setup einmal ausführen
+
+```bash
+source ~/.bashrc
+```
+
 ## Separate Skripte für beide Distributionen
 
 Im jeweiligen Projektordner ausführen (`cd ~/linux_start-ubuntu` oder `cd ~/linux_start-cachy`). Beide Skripte sind optional.
