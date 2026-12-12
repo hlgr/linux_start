@@ -12,6 +12,12 @@ cd "$HOME/linux_start-ubuntu" &&
 bash ubuntu_start.sh
 ```
 
+Der Bash-Alias `cls` leert den Bildschirm und den Scrollback-Puffer. Neue Bash-Sitzungen laden ihn automatisch. In der laufenden Bash nach dem Setup einmal ausführen
+
+```bash
+source ~/.bashrc
+```
+
 Von einem anderen Arbeitsverzeichnis aus funktioniert auch `bash /pfad/zum/Projektordner/ubuntu_start.sh`. Der Ordner `intern` gehört neben das Skript.
 
 ## Auswahl

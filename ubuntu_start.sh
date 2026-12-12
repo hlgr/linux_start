@@ -195,6 +195,13 @@ part desktop-profil
 if [[ $betterbird == ja ]] && ! flatpak info --system eu.betterbird.Betterbird >/dev/null 2>&1; then flatpak install --system --noninteractive -y flathub eu.betterbird.Betterbird; fi
 if [[ $fcc == ja ]]; then step FCC-v4 part 07-wwan; fi
 /usr/bin/python3 "$parts/gnome-favoriten.py"
+
+cls_alias="alias cls=\"clear && printf '\\033[3J'\""
+if [[ ! -f "$HOME/.bashrc" ]] || ! grep -Fxq "$cls_alias" "$HOME/.bashrc"; then
+    printf '\n%s\n' "$cls_alias" >> "$HOME/.bashrc"
+    echo 'cls ist eingerichtet. In der laufenden Bash mit »source ~/.bashrc« aktivieren.'
+fi
+
 touch "$state/fertig-v4"
 echo 'Fertig. Wartungsmenü bei Bedarf mit bash ubuntu_start.sh --menue öffnen.'
 if [[ -f /var/run/reboot-required ]]; then echo 'Ubuntu empfiehlt einen Neustart.'; fi
