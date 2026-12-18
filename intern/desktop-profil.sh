@@ -17,7 +17,7 @@ assert profile.set_string("palette", "Legion-Mono")
 assert profile.set_double("opacity", 1.0)
 assert app.set_boolean("use-system-font", False)
 assert app.set_string("font-name", "Monospace 11")
-touchpad = Gio.Settings.new("org.gnome.desktop.peripherals.touchpad")
+touchpad = Gio.Settings.new("org.cinnamon.desktop.peripherals.touchpad")
 assert touchpad.set_boolean("natural-scroll", False)
 Gio.Settings.sync()
 PY

@@ -83,5 +83,5 @@ if existing is None:
     manager.AddConnection(profile)
 else:
     existing.Update(profile)
-print(f"VPN {name} eingerichtet. Verbindung über GNOME starten.")
+print(f"VPN {name} eingerichtet. Verbindung über das Netzwerkmenü von Cinnamon starten.")
 PY

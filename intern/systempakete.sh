@@ -2,13 +2,23 @@
 set -euo pipefail
 cd -- "$(dirname -- "$0")"
 source ./hardware.sh
+packages=(iw rfkill dconf-cli nala flatpak fwupd wget curl gnupg git pciutils usbutils
+    vainfo mesa-utils ubuntu-drivers-common vulkan-tools mokutil mesa-vulkan-drivers mangohud
+    libvulkan1 firefox nextcloud-desktop nemo-nextcloud ptyxis python3-gi xdg-utils
+    mint-meta-codecs ffmpeg fastfetch cifs-utils nfs-common unrar rar 7zip file-roller)
+if has_wwan; then packages+=(modemmanager libmbim-utils libqmi-utils dmidecode); fi
+if [[ ${1:-} == --check ]]; then
+    echo 'Prüfe Mint- und Ubuntu-Pakete anhand der lokalen APT-Listen.'
+    apt-get -s install "${packages[@]}"
+    exit
+fi
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 chmod 755 "$tmp"
 sudo -v
-# Nur auf reduzierten Ubuntu-Installationen erforderlich.
+# Nur auf reduzierten Mint-Installationen erforderlich.
 missing=()
-for pair in 'add-apt-repository software-properties-common' 'ubuntu-drivers ubuntu-drivers-common' 'wget wget' 'gpg gnupg'; do
+for pair in 'ubuntu-drivers ubuntu-drivers-common' 'wget wget' 'gpg gnupg'; do
     read -r cmd pkg <<< "$pair"
     command -v "$cmd" >/dev/null || missing+=("$pkg")
 done
@@ -17,10 +27,6 @@ if (( ${#missing[@]} )); then
     sudo apt-get install -y --no-remove "${missing[@]}"
 fi
 sudo dpkg --add-architecture i386
-for component in restricted universe multiverse; do
-    sudo add-apt-repository -y -n "$component"
-done
-bash mozilla.sh
 bash artcraft.sh
 if ! grep -RqsE '^([[:space:]]*deb |URIs:).*repo\.nordvpn\.com/deb/nordvpn' /etc/apt/sources.list.d --include='*.sources' --include='*.list'; then
     wget -O "$tmp/nordvpn.asc" https://repo.nordvpn.com/gpg/nordvpn_public.asc
@@ -29,7 +35,11 @@ if ! grep -RqsE '^([[:space:]]*deb |URIs:).*repo\.nordvpn\.com/deb/nordvpn' /etc
     sudo install -m 644 "$tmp/nordvpn.list" /etc/apt/sources.list.d/nordvpn.list
 fi
 sudo apt-get update --error-on=any
-bash check-firefox.sh
+firefox_version=$(LC_ALL=C apt-cache policy firefox | awk '$1=="Candidate:" {print $2}')
+if [[ -z $firefox_version || $firefox_version == '(none)' || $firefox_version == *snap* ]]; then
+    echo 'Bitte die Linux-Mint-Paketquelle für Firefox prüfen.' >&2
+    exit 1
+fi
 wget -O "$tmp/chatgpt.deb" https://persistent.oaistatic.com/codex-app-prod/linux/deb/latest/chatgpt_amd64.deb
 wget -O "$tmp/steam.deb" https://repo.steampowered.com/steam/archive/stable/steam_latest.deb
 chmod 644 "$tmp"/*.deb
@@ -76,22 +86,17 @@ if has_nvidia; then
 else
     gpu+=(mesa-vulkan-drivers:i386)
 fi
-packages=(software-properties-common iw rfkill dconf-cli nala flatpak gnome-software
-    gnome-software-plugin-deb gnome-software-plugin-flatpak gnome-software-plugin-snap
-    fwupd wget gnupg git pciutils usbutils vainfo mesa-utils ubuntu-drivers-common vulkan-tools mokutil
-    mesa-vulkan-drivers mangohud libvulkan1:amd64 libvulkan1:i386 firefox firefox-l10n-de
-    nextcloud-desktop nautilus-nextcloud gnome-tweaks gnome-terminal ptyxis
-    ubuntu-restricted-extras ffmpeg libavcodec-extra nordvpn-gui
-    artcraft-launcher photocraft lightcraft pdfcraft wordcraft deckcraft gridcraft)
+packages+=(libvulkan1:i386 nordvpn-gui artcraft-launcher photocraft lightcraft pdfcraft wordcraft deckcraft gridcraft)
+if apt-cache show firefox-locale-de >/dev/null 2>&1; then packages+=(firefox-locale-de); fi
 # Ein Vorgang für Systemupgrade, Paketliste, lokale DEBs und Grafikbibliotheken.
 # Beim Wechsel der Codec-Variante kann APT die normale Bibliothek ersetzen.
 # In diesem Fall den vollständigen Änderungsplan einmal bestätigen lassen.
-opts=(-y --no-remove --allow-downgrades)
+opts=(-y --no-remove)
 if dpkg-query -W -f='${Package} ${db:Status-Status}\n' 'libavcodec[0-9]*' 2>/dev/null |
     awk '$2=="installed" {found=1} END {exit !found}'; then
     opts=()
 fi
-transaction=(dist-upgrade "${packages[@]}" "${gpu[@]}" "$@" "$tmp/chatgpt.deb" "$tmp/steam.deb")
+transaction=(dist-upgrade "${packages[@]}" "${gpu[@]}" "$tmp/chatgpt.deb" "$tmp/steam.deb")
 if ! sudo apt-get -s "${opts[@]}" "${transaction[@]}" > "$tmp/apt-plan" 2>&1; then
     cat "$tmp/apt-plan" >&2
     apt-cache policy libgbm1:{amd64,i386} mesa-libgallium:{amd64,i386} libllvm22:{amd64,i386}

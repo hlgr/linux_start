@@ -1,28 +1,33 @@
 #!/usr/bin/env bash
 set -euo pipefail
 source /etc/os-release
-[[ "$ID" == ubuntu && "$(uname -m)" == x86_64 ]] || { echo 'Nur Ubuntu amd64 vorgesehen.'; exit 1; }
-repo="$HOME/Downloads/lenovo-wwan-unlock-v4.0.0"
-if [[ ${1:-} == --uninstall ]]; then
-  cd "$repo"
-  bash ./fcc_unlock_uninstall.sh
-  exit
-fi
+source "$(dirname -- "$0")/hardware.sh"
+[[ $ID == linuxmint && ${VERSION_ID%%.*} == 27 && $(uname -m) == x86_64 ]] || exit 1
+has_wwan || { echo 'Kein Lenovo-Modem 17cb:0308 erkannt.' >&2; exit 1; }
 for pkg in lenovo-fccunlock lenovo-cfgservice; do
-  if [[ $(dpkg-query -W -f='${db:Status-Status}' "$pkg" 2>/dev/null || true) == installed ]]; then
-    echo "$pkg ist installiert. Nicht mit GitHub-Installer mischen. Erst Paketbestand prüfen und ggf. deinstallieren."; exit 1
-  fi
+    if [[ $(dpkg-query -W -f='${db:Status-Status}' "$pkg" 2>/dev/null || true) == installed ]]; then
+        echo "WWAN bereits über $pkg eingerichtet. Prüfe den Status mit mmcli -L."
+        exit 0
+    fi
 done
-mkdir -p "$HOME/Downloads"
-if ! lspci -n -d 17cb:0308 | grep -q .; then
-  echo 'T99W696 (17cb:0308) nicht erkannt. BIOS/WWAN prüfen.'; exit 1
+if [[ -x /opt/fcc_lenovo/configservice_lenovo ]] && systemctl is-enabled --quiet lenovo-cfgservice.service; then
+    echo 'Lenovo-Konfigurationsdienst bereits eingerichtet.'
+    exit 0
 fi
-if [[ ! -e "$repo" ]]; then
-  git clone --depth 1 --branch v4.0.0 https://github.com/lenovo/lenovo-wwan-unlock.git "$repo"
+tmp=$(mktemp -d)
+trap 'rm -rf -- "$tmp"' EXIT
+git clone --depth 1 --branch v4.0.0 https://github.com/lenovo/lenovo-wwan-unlock.git "$tmp/lenovo"
+cd "$tmp/lenovo"
+[[ $(git rev-parse HEAD) == 2d0bc9e8b2b80a75ac7f122440f9bca9db22f98c ]] || {
+    echo 'Unerwarteter Lenovo-Release.' >&2
+    exit 1
+}
+# Mint nutzt das Ubuntu-Verzeichnis für ModemManager. Nur die temporäre Kopie anpassen.
+[[ -d /usr/lib/x86_64-linux-gnu/ModemManager ]] || { echo 'ModemManager-Pfad fehlt.' >&2; exit 1; }
+sed -i 's/^OS_UBUNTU="Ubuntu"$/OS_UBUNTU="Linux Mint"/; s/^systemctl enable /sudo systemctl enable /' fcc_unlock_setup.sh
+bash -e ./fcc_unlock_setup.sh
+if [[ ! -x /opt/fcc_lenovo/configservice_lenovo ]] || ! systemctl is-enabled --quiet lenovo-cfgservice.service; then
+    echo 'Lenovo-Dienst nicht eingerichtet. Bitte Installation prüfen.' >&2
+    exit 1
 fi
-cd "$repo"
-[[ $(git remote get-url origin) == https://github.com/lenovo/lenovo-wwan-unlock.git && $(git rev-parse --short=7 HEAD) == 2d0bc9e && -z $(git status --porcelain) ]] || { echo 'Repository weicht vom erwarteten unveränderten Release ab.'; exit 1; }
-# Lenovo's installer also runs its own suspend fix. Do not add custom overrides.
-echo 'Lenovo v4.0.0 installiert FCC/SAR und führt auch den Lenovo-eigenen Suspend-Fix aus.'
-bash ./fcc_unlock_setup.sh
-echo 'Installation beendet. Ausgabe auf Fehler prüfen, dann sudo reboot und mmcli -L.'
+echo 'Nach dem Neustart mit mmcli -L prüfen.'

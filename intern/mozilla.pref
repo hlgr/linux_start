@@ -1,3 +1,0 @@
-Package: firefox firefox-l10n-* firefox-esr firefox-esr-l10n-*
-Pin: origin packages.mozilla.org
-Pin-Priority: 1001
