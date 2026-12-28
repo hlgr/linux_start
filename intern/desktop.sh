@@ -29,6 +29,7 @@ set_key() {
 for key in gtk-theme icon-theme cursor-theme; do set_key org.gnome.desktop.interface "$key" Adwaita; done
 for key in font-name document-font-name; do set_key org.gnome.desktop.interface "$key" 'Cantarell 11'; done
 set_key org.gnome.mutter edge-tiling true
+set_key org.gnome.mutter check-alive-timeout 15000
 source ./keys.sh
 for key in favorite-apps enabled-extensions disabled-extensions disable-user-extensions; do save org.gnome.shell "$key"; done
 save org.gnome.desktop.peripherals.touchpad natural-scroll
