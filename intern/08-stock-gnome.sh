@@ -16,5 +16,8 @@ gsettings set org.gnome.desktop.interface cursor-theme 'Adwaita'
 gsettings set org.gnome.desktop.interface font-name 'Cantarell 11'
 gsettings set org.gnome.desktop.interface document-font-name 'Cantarell 11'
 gsettings set org.gnome.mutter edge-tiling true
+if gsettings list-keys org.gnome.mutter | grep -Fx check-alive-timeout >/dev/null; then
+    gsettings set org.gnome.mutter check-alive-timeout 15000
+fi
 echo 'Abmelden, am GDM-Anmeldebildschirm Benutzer auswählen, Zahnrad → GNOME wählen und anmelden.'
 echo 'Ubuntu-Sitzung bleibt erhalten. Bei Bedarf dort wieder anmelden; Theme-Werte sind gesichert.'
