@@ -98,10 +98,10 @@ modem() {
 }
 menu() {
     local choice dir
-    select choice in 'Hardware-Diagnose' 'Updates (APT, Flatpak, Snap, yt-dlp, gallery-dl)' 'Firmware prüfen' 'Firmware installieren' 'Standby testen' 'Firefox-Snap entfernen' 'Firefox-Snap installieren' 'Systemalternative x-terminal-emulator wählen' 'Stock-GNOME einrichten' 'GNOME-Design wiederherstellen' 'Tastenkürzel einrichten' 'Tastenkürzel wiederherstellen' 'APT-Sprachlisten zurücksetzen' 'Snap-Pin entfernen' 'GNOME-Paketpriorität zurücksetzen' 'Mozilla-Quelle entfernen' 'WWAN-Modem aktivieren' 'ModemManager neu starten' 'WWAN-Unlock entfernen' 'Beenden'; do
+    select choice in 'Hardware-Diagnose' 'Updates (APT, Flatpak, Snap, yt-dlp, gallery-dl, VRipper)' 'Firmware prüfen' 'Firmware installieren' 'Standby testen' 'Firefox-Snap entfernen' 'Firefox-Snap installieren' 'Systemalternative x-terminal-emulator wählen' 'Stock-GNOME einrichten' 'GNOME-Design wiederherstellen' 'Tastenkürzel einrichten' 'Tastenkürzel wiederherstellen' 'APT-Sprachlisten zurücksetzen' 'Snap-Pin entfernen' 'GNOME-Paketpriorität zurücksetzen' 'Mozilla-Quelle entfernen' 'WWAN-Modem aktivieren' 'ModemManager neu starten' 'WWAN-Unlock entfernen' 'Beenden'; do
         case $REPLY in
             1) part 03-diagnose ;;
-            2) sudo nala upgrade; sudo flatpak update --system; sudo snap refresh; install_downloaders ;;
+            2) sudo nala upgrade; sudo flatpak update --system; sudo snap refresh; install_downloaders; part vripper ;;
             3) firmware ;;
             4) firmware; if ask 'Netzteil angeschlossen und angebotene Firmware jetzt installieren?'; then fwupdmgr update; fi ;;
             5) if ask 'Jetzt in Standby wechseln?'; then systemctl suspend; fi ;;
@@ -139,6 +139,7 @@ if [[ ${1:-} == --artcraft ]]; then
 fi
 if [[ ${1:-} == --downloader ]]; then install_downloaders; exit; fi
 if [[ ${1:-} == --yt-dlp ]]; then install_yt_dlp; exit; fi
+if [[ ${1:-} == --vripper ]]; then part vripper; exit; fi
 if [[ ${1:-} == --jdownloader ]]; then install_jdownloader; exit; fi
 if [[ ${1:-} == --menue ]]; then menu; exit; fi
 trap 'echo "Zum Fortsetzen erneut bash ubuntu_start.sh aufrufen." >&2' ERR
@@ -153,7 +154,7 @@ else
 fi
 
 x1state=${XDG_STATE_HOME:-$HOME/.local/state}/x1-ubuntu-setup/v8
-extra=(gnome-shell-ubuntu-extensions vanilla-gnome-desktop gnome-sushi showtime adwaita-icon-theme gnome-backgrounds fonts-cantarell ptyxis fastfetch cifs-utils nfs-common
+extra=(curl gnome-shell-ubuntu-extensions vanilla-gnome-desktop gnome-sushi showtime adwaita-icon-theme gnome-backgrounds fonts-cantarell ptyxis fastfetch cifs-utils nfs-common
     unrar rar 7zip file-roller)
 if has_wwan; then extra+=(modemmanager libmbim-utils libqmi-utils); fi
 if [[ $fcc == ja ]]; then extra+=(git pciutils usbutils dmidecode); fi
@@ -187,6 +188,7 @@ fi
 
 install_downloaders
 install_jdownloader
+part vripper
 flatpak install --system --noninteractive --or-update flathub io.github.peazip.PeaZip com.github.tchx84.Flatseal
 step Spotify-v3 flatpak install --system --noninteractive -y flathub com.spotify.Client
 part 08-stock-gnome

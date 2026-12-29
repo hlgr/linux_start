@@ -70,6 +70,16 @@ __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia __VK_LAYER_NV_optim
 
 Das Setup installiert aus den Ubuntu-Paketquellen auch `mesa-vulkan-drivers` für die integrierte GPU und `mangohud` für das Leistungs-Overlay. Zum Anzeigen von FPS und Frametimes in den Steam-Startoptionen des Spiels `mangohud %command%` eintragen. Bei Verwendung der NVIDIA-Startoptionen oben `%command%` durch `mangohud %command%` ersetzen.
 
+## VRipper
+
+Das Setup und „Updates“ im Wartungsmenü prüfen die [neueste stabile Version](https://github.com/dev-claw/vripper-project/releases/latest). Ubuntu installiert das offizielle amd64-DEB mit APT. Das Skript prüft bei jedem Download den SHA-256-Wert von GitHub.
+
+Für eine separate Installation oder Aktualisierung VRipper schließen und im Projektordner ausführen
+
+```bash
+bash ubuntu_start.sh --vripper
+```
+
 ## Programme und Wartung
 
 Für Archive installiert das Setup `unrar`, `rar`, `7zip` und die GNOME-Archivverwaltung `file-roller` über APT.
