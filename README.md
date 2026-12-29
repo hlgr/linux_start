@@ -56,6 +56,26 @@ bash "$HOME/linux_start-cachy/cachyos_start.sh" --menue
 
 Optional vor der Einrichtung die Paketnamen prüfen mit `bash "$HOME/linux_start-cachy/cachyos_start.sh" --check` im bereits geklonten Repository. Für Steam muss `multilib` aktiviert sein.
 
+## VRipper einzeln installieren oder aktualisieren
+
+Das Setup und der Menüpunkt „Updates“ prüfen das [aktuelle stabile VRipper-Release](https://github.com/dev-claw/vripper-project/releases/latest). Ein neuer Download wird vor der Installation mit der SHA-256-Prüfsumme von GitHub abgeglichen. VRipper vor dem Update schließen.
+
+Für Ubuntu im bereits geklonten Projektordner
+
+```bash
+cd "$HOME/linux_start-ubuntu" &&
+git pull --ff-only &&
+bash ubuntu_start.sh --vripper
+```
+
+Für CachyOS im bereits geklonten Projektordner
+
+```bash
+cd "$HOME/linux_start-cachy" &&
+git pull --ff-only &&
+bash cachyos_start.sh --vripper
+```
+
 ## Terminal leeren
 
 Der Bash-Alias `cls` leert den Bildschirm und den Scrollback-Puffer. Neue Bash-Sitzungen laden ihn automatisch. In der laufenden Bash nach dem Setup einmal ausführen
