@@ -87,6 +87,16 @@ autoconnect = false
 shared_secret =
 ```
 
+## VRipper
+
+Das Setup und „Updates“ im Wartungsmenü prüfen die [neueste stabile Version](https://github.com/dev-claw/vripper-project/releases/latest). CachyOS nutzt das offizielle Linux-ZIP mit enthaltener Java-Laufzeit. Das Programm liegt unter `~/.local/opt/vripper` und erscheint im GNOME-Anwendungsmenü. Die Einstellungen bleiben unter `~/.config/vripper` erhalten. Das Skript prüft bei jedem Download den SHA-256-Wert von GitHub.
+
+Für eine separate Installation oder Aktualisierung VRipper schließen und im Projektordner ausführen
+
+```bash
+bash cachyos_start.sh --vripper
+```
+
 ## Wartung
 
 `bash cachyos_start.sh --menue` bietet Updates, Diagnose, Firmwareprüfung und separat bestätigte Firmwareinstallation, Standby-Test, Desktop und Mobilfunk. Updates nutzen paru oder yay, falls vorhanden, sonst Pacman. Beide Flatpak-Bereiche werden aktualisiert. Einzelaufrufe sind mit `--desktop`, `--chatgpt`, `--artcraft`, `--jdownloader`, `--downloader` und `--yt-dlp` möglich.
