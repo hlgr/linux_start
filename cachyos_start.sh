@@ -94,7 +94,6 @@ update() {
     if h=$(helper); then "$h" -Syu; else sync_pkgs; echo 'Fremdpakete separat prüfen (pacman -Qm).'; fi
     flatpak update --system
     flatpak update --user
-    bash intern/vripper.sh
 }
 menu() {
     local choice
@@ -135,7 +134,7 @@ if [[ " ${packages[*]} " != *" vulkan-radeon "* ]] && [[ ${AMD_EGPU:-0} == 1 ]];
 fi
 if has_wwan; then packages+=(modemmanager libmbim libqmi dmidecode); fi
 case ${1:-} in
-    --help|-h) echo 'bash cachyos_start.sh [--check|--menue|--artcraft|--downloader|--yt-dlp|--jdownloader|--vripper|--chatgpt|--desktop]'; exit ;;
+    --help|-h) echo 'bash cachyos_start.sh [--check|--menue|--artcraft|--downloader|--yt-dlp|--jdownloader|--chatgpt|--desktop]'; exit ;;
 esac
 [[ $(uname -m) == x86_64 ]] && {
     [[ -f /etc/cachyos-release ]] || (source /etc/os-release && [[ ${ID:-} == cachyos ]])
@@ -164,7 +163,6 @@ case ${1:-} in
     --downloader) sync_pkgs yt-dlp yt-dlp-ejs deno gallery-dl ffmpeg; exit ;;
     --yt-dlp) sync_pkgs yt-dlp yt-dlp-ejs deno ffmpeg; exit ;;
     --jdownloader) sync_pkgs flatpak; flathub; jd; exit ;;
-    --vripper) bash intern/vripper.sh; exit ;;
     --chatgpt) chatgpt; exit ;;
     --desktop) bash intern/desktop.sh; exit ;;
     '') ;;
@@ -195,7 +193,6 @@ if (( ${#native[@]} )); then
 fi
 for app in "${apps[@]}"; do fp flathub "$app" || failed+=("$app"); done
 jd || failed+=(JDownloader)
-bash intern/vripper.sh || failed+=(VRipper)
 for extra in "${extras[@]}"; do "$extra" || failed+=("$extra"); done
 bash intern/desktop.sh
 
