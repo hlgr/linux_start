@@ -33,7 +33,7 @@ Der normale Lauf aktualisiert das ganze System. Pacman fragt vor der Transaktion
 | NordVPN | Optional mit GUI, Dienst und Gruppenmitgliedschaft. Nach der Neuanmeldung anmelden. Das Praxis-VPN ist davon unabhängig. |
 | Mobilfunk | Bei Lenovo mit PCI 17cb:0308 ModemManager und Diagnosewerkzeuge. Optional [lenovo-wwan-unlock](https://aur.archlinux.org/packages/lenovo-wwan-unlock) mit Lenovo-Dienst. Der Ubuntu-Installer entfällt. Bei funktionierendem WWAN überspringen. Keine pauschale Änderung von PCI-Wakeup. |
 
-Bei neuen Anwendungen gilt **native Pakete vor Flatpak vor AUR**. Für die Desktop-Apps prüft das Setup nach dem Systemupdate die aktivierten Pacman-Quellen und verwendet sonst Flathub. Eine bereits erkannte Installation bleibt erhalten. PeaZip kommt bevorzugt als `peazip`, ersatzweise als `io.github.peazip.PeaZip`. Das AUR wird für diese Apps nicht verwendet. Ein Installationsfehler führt zu einer Meldung.
+Bei neuen Anwendungen gilt **native Pakete vor Flatpak vor AUR**. Eine Ausnahme ist darktable. Das Setup installiert es ausschließlich über Flathub (`org.darktable.Darktable`). Für die übrigen Desktop-Apps prüft das Setup nach dem Systemupdate die aktivierten Pacman-Quellen und verwendet sonst Flathub. Eine bereits erkannte Installation bleibt erhalten. PeaZip kommt bevorzugt als `peazip`, ersatzweise als `io.github.peazip.PeaZip`. Das AUR wird für diese Apps nicht verwendet. Ein Installationsfehler führt zu einer Meldung.
 
 Für NordVPN und Lenovo sucht das Skript zuerst in den aktivierten Paketquellen. Bei Bedarf verwendet es paru oder yay für das AUR. Build-Dateien vor der Bestätigung prüfen. Fehlschläge bei einzelnen Apps werden am Ende aufgelistet.
 

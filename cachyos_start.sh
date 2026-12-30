@@ -38,6 +38,7 @@ plan_apps() {
     apps=()
     plan_app com.github.tchx84.Flatseal flatseal
     plan_app io.github.peazip.PeaZip peazip
+    plan_app org.darktable.Darktable  # Nur Flathub, ohne Pacman-Kandidaten
     plan_app com.rtosta.zapzap zapzap
     plan_app org.equicord.equibop equibop equibop-bin
     plan_app com.bambulab.BambuStudio bambustudio bambu-studio bambustudio-bin
