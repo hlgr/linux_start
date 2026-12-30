@@ -72,6 +72,8 @@ Das Setup installiert aus den Ubuntu-Paketquellen auch `mesa-vulkan-drivers` fü
 
 ## Programme und Wartung
 
+darktable wird als Flatpak von Flathub installiert (`org.darktable.Darktable`). Eine vorhandene Flatpak-Installation im Benutzerkonto bleibt erhalten.
+
 Für Archive installiert das Setup `unrar`, `rar`, `7zip` und die GNOME-Archivverwaltung `file-roller` über APT.
 
 Das ArtCraft-Repository liefert den Launcher und die sechs Apps PhotoCraft, LightCraft, PDFCraft, WordCraft, DeckCraft und GridCraft. Das Setup prüft den Fingerabdruck des Signaturschlüssels. Updates kommen über die normale APT-Aktualisierung.
