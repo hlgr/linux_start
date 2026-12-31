@@ -36,6 +36,8 @@ Spotify wird auf allen Geräten installiert. Abgeschlossene X1- und Legion-Einri
 
 Ptyxis ist das Standardterminal für den angemeldeten Benutzer in Ubuntu und Stock-GNOME. Ein Terminalaufruf über xdg-terminal-exec öffnet ein neues Ptyxis-Fenster.
 
+In neuen Ptyxis-Fenstern und Tabs zeigt die interaktive Bash automatisch Fastfetch an. Das Setup ergänzt `~/.bashrc` nur, wenn dort noch kein eigener Fastfetch-Aufruf steht.
+
 ## GNOME-Favoriten und Statussymbole
 
 Das Setup setzt die Favoriten beim Aufruf für den angemeldeten Benutzer. Die ThinkPad-Erkennung nutzt die Modellangaben der Firmware und funktioniert auch ohne WWAN.

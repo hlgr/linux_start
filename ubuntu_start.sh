@@ -205,6 +205,16 @@ if [[ ! -f "$HOME/.bashrc" ]] || ! grep -Fxq "$cls_alias" "$HOME/.bashrc"; then
     echo 'cls ist eingerichtet. In der laufenden Bash mit »source ~/.bashrc« aktivieren.'
 fi
 
+if ! grep -Eq '^[[:space:]]*(command[[:space:]]+)?fastfetch([[:space:]]|$)' "$HOME/.bashrc"; then
+    cat >> "$HOME/.bashrc" <<'BASHRC'
+
+# Fastfetch beim Öffnen von Ptyxis
+if [[ $- == *i* && -n "${PTYXIS_PROFILE:-}" ]] && command -v fastfetch >/dev/null; then
+    fastfetch
+fi
+BASHRC
+fi
+
 touch "$state/fertig-v4"
 echo 'Fertig. Wartungsmenü bei Bedarf mit bash ubuntu_start.sh --menue öffnen.'
 if [[ -f /var/run/reboot-required ]]; then echo 'Ubuntu empfiehlt einen Neustart.'; fi
